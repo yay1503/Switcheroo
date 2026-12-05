@@ -25,8 +25,8 @@ export interface providerConfig {
 
 export interface ProviderAttempt {
     provider : string,
-    status : number,
-    error? : string,
+    status? : number,
+    error : string,
 }
 
 export interface chatResponse<T = unknown> {
