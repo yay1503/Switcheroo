@@ -6,6 +6,7 @@ import type {
 } from "./types";
 import { ProviderError, AllProvidersFailedError } from "./errors";
 import { callProvider } from "./adapter";
+import { extractJSON } from "./json";
 
 export function createFallbackLLM(config: routerConfig) {
   // 1. Validate the setup upfront
@@ -24,10 +25,12 @@ export function createFallbackLLM(config: routerConfig) {
         try {
           // 3. Try the current provider
           const content = await callProvider(provider, request);
+          const data = request.json ? extractJSON<T>(content) : undefined;
 
           return {
             content,
             providerUsed: provider.name,
+            data,
             attempts,
           };
         } catch (error) {
