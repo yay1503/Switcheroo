@@ -17,8 +17,8 @@ export interface chatRequest {
 export interface providerConfig {
 
     name : string,
-    modelName : string,
-    baseUrl? : string,
+    model : string,
+    baseURL : string,
     apiKey? : string,
     timeoutMs? : number,
 }
