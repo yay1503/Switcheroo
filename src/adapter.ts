@@ -1,4 +1,4 @@
-import { ProviderError } from './error';
+import { ProviderError } from './errors';
 import type { providerConfig, chatRequest } from './types';
 
 export async function callProvider(

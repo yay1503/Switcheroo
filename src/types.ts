@@ -41,7 +41,7 @@ export interface chatResponse<T = unknown> {
 export interface fallbackEvent {
     from: string,
     to: string,
-    error: string,
+    error: Error,
 }
 
 export interface routerConfig {
